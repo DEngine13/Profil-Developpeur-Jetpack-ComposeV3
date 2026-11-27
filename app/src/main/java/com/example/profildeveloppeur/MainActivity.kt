@@ -37,7 +37,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
 import com.example.profildeveloppeur.ui.theme.ProfilDeveloppeurTheme
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 // Le typage de la donnée pour Projet
 data class Projet(
@@ -75,6 +80,74 @@ fun exempleProjets(): List<Projet> {
             technologies = listOf("C++", "Unreal Engine")
         )
     )
+}
+
+// État de l'écran
+data class ProfilUiState(
+    val projets: List<Projet> = emptyList(),
+    val recherche: String = "",
+    val favorisUniquement: Boolean = false,
+    val projetsFavorisIds: List<Int> = emptyList()
+)
+
+// Le ViewModel
+class ProfilViewModel : ViewModel() {
+    private val tousLesProjets: List<Projet> = exempleProjets()
+    private val _uiState = MutableStateFlow(
+        ProfilUiState(projets = tousLesProjets)
+    )
+
+    val uiState: StateFlow<ProfilUiState> = _uiState.asStateFlow()
+    private fun filtrerProjets(
+        recherche: String,
+        favorisUniquement: Boolean,
+        favorisIds: List<Int>
+    ): List<Projet> {
+        return tousLesProjets.filter { projet ->
+            val correspondRecherche =
+                projet.titre.contains(recherche, ignoreCase = true) ||
+                        projet.description.contains(recherche, ignoreCase = true) ||
+                        projet.technologies.any { techno -> techno.contains(recherche, ignoreCase = true) }
+
+            val correspondFavori =
+                !favorisUniquement || favorisIds.contains(projet.id)
+
+            correspondRecherche && correspondFavori
+        }
+    }
+
+    fun onRechercheChange(nouvelleValeur: String) {
+        _uiState.update { etat ->
+            etat.copy(
+                recherche = nouvelleValeur,
+                projets = filtrerProjets(nouvelleValeur, etat.favorisUniquement, etat.projetsFavorisIds)
+            )
+        }
+    }
+
+    fun onToggleFiltreFavoris() {
+        _uiState.update { etat ->
+            val nouveauFiltre = !etat.favorisUniquement
+            etat.copy(
+                favorisUniquement = nouveauFiltre,
+                projets = filtrerProjets(etat.recherche, nouveauFiltre, etat.projetsFavorisIds)
+            )
+        }
+    }
+
+    fun onFavoriClick(projetId: Int) {
+        _uiState.update { etat ->
+            val nouveauxFavoris = if (etat.projetsFavorisIds.contains(projetId)) {
+                etat.projetsFavorisIds - projetId
+            } else {
+                etat.projetsFavorisIds + projetId
+            }
+            etat.copy(
+                projetsFavorisIds = nouveauxFavoris,
+                projets = filtrerProjets(etat.recherche, etat.favorisUniquement, nouveauxFavoris)
+            )
+        }
+    }
 }
 
 // Main
