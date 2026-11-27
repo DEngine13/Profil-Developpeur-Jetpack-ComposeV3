@@ -43,8 +43,39 @@ import com.example.profildeveloppeur.ui.theme.ProfilDeveloppeurTheme
 data class Projet(
     val id: Int,
     val titre: String,
-    val description: String
+    val description: String,
+    val technologies: List<String>
 )
+
+// Les projets de Beff Jezos pour le ViewModel
+fun exempleProjets(): List<Projet> {
+    return listOf(
+        Projet(
+            id = 1,
+            titre = "Dungeon!",
+            description = "Un jeu d'action dans un donjon généré procéduralement sous Unreal Engine.",
+            technologies = listOf("C++", "Unreal Engine")
+        ),
+        Projet(
+            id = 2,
+            titre = "Turbo Kart",
+            description = "Une réinterprétation de Mario Kart sous Unity.",
+            technologies = listOf("C#", "Unity")
+        ),
+        Projet(
+            id = 3,
+            titre = "Tenchu Remake",
+            description = "Un jeu d'infiltration à l'époque du japon féodal, sous Godot",
+            technologies = listOf("C++", "Godot")
+        ),
+        Projet(
+            id = 4,
+            titre = "Napoleonic Wars",
+            description = "Un jeu de stratégie militaire permettant de revivre les guerres napoléoniennes",
+            technologies = listOf("C++", "Unreal Engine")
+        )
+    )
+}
 
 // Main
 class MainActivity : ComponentActivity() {
@@ -60,11 +91,8 @@ class MainActivity : ComponentActivity() {
                     disponible = true,
                     description = "Développeur de jeu vidéo spécialisé dans le gameplay avec quatre années d'expérience.",
                     competences = listOf("C++", "Unreal Engine", "Git", "Kotlin"),
-                    projets = listOf(
-                        Projet(id = 1, titre = "Dungeon!", description = "Un jeu d'action dans un donjon généré procéduralement sous Unreal Engine."),
-                        Projet(id = 2, titre = "Turbo Kart", description = "Une réinterprétation de Mario Kart sous Unity.")
+                    projets = exempleProjets()
                     )
-                )
             }
         }
     }
@@ -289,8 +317,11 @@ fun ApercuJeuVideo() {
             description = "Développeur de jeu vidéo spécialisé dans le gameplay avec quatre années d'expérience.",
             competences = listOf("C++", "Unreal Engine", "Git", "Kotlin"),
             projets = listOf(
-                Projet(id = 1, titre = "Dungeon!", description = "Un jeu d'action dans un donjon généré procéduralement sous Unreal Engine."),
-                Projet(id = 2, titre = "Turbo Kart", description = "Une réinterprétation de Mario Kart sous Unity.")
+                Projet(id = 1, titre = "Dungeon!", description = "Un jeu d'action dans un donjon généré procéduralement sous Unreal Engine.", technologies = listOf("C++", "Unreal Engine")),
+                Projet(id = 2, titre = "Turbo Kart", description = "Une réinterprétation de Mario Kart sous Unity.", technologies = listOf("C#", "Unity")),
+                Projet(id = 3, titre = "Tenchu Remake", description = "Un jeu d'infiltration à l'époque du japon féodal, sous Godot", technologies = listOf("C++", "Godot")),
+                Projet(id = 4, titre = "Napoleonic Wars", description = "Un jeu de stratégie militaire permettant de revivre les guerres napoléoniennes", technologies = listOf("C++", "Unreal Engine"),
+                )
             )
         )
     }
@@ -310,9 +341,9 @@ fun ApercuGo() {
             description = "Développeur Go spécialisé en backend avec deux années d'expérience.",
             competences = listOf("Go", "PostgreSQL", "Docker", "API REST"),
             projets = listOf(
-                Projet(id = 1, titre = "Happay, une API de paiement", description = "Service Go qui traite les transactions d'un commerce en ligne."),
-                Projet(id = 2, titre = "Vauban, outil de monitoring", description = "Tableau de bord des performances d'un serveur hébergé sur AWS.")
+                Projet(id = 1, titre = "Happay, une API de paiement", description = "Service Go qui traite les transactions d'un commerce en ligne.", technologies = listOf("Go", "PostgreSQL")),
+                Projet(id = 2, titre = "Vauban, outil de monitoring", description = "Tableau de bord des performances d'un serveur hébergé sur AWS.", technologies = listOf("Go", "AWS"))
+                )
             )
-        )
     }
 }
